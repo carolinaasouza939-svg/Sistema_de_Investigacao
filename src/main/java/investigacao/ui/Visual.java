@@ -64,6 +64,7 @@ public final class Visual {
         sp.setBorder(null);
         sp.setOpaque(false);
         sp.getViewport().setOpaque(false);
+        sp.getViewport().setScrollMode(JViewport.SIMPLE_SCROLL_MODE);
         sp.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         sp.getVerticalScrollBar().setUI(new RolagemUI());
         sp.getVerticalScrollBar().setPreferredSize(new Dimension(10, 0));

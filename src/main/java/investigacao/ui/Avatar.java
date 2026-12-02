@@ -72,6 +72,16 @@ public class Avatar extends JComponent {
         };
     }
 
+    private static BufferedImage reduzir(BufferedImage src, int lado) {
+        BufferedImage dst = new BufferedImage(lado, lado, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = dst.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g.drawImage(src, 0, 0, lado, lado, null);
+        g.dispose();
+        return dst;
+    }
+
     private static BufferedImage carregarImagem(String caminhoRecurso) {
         if (caminhoRecurso == null || caminhoRecurso.isBlank()) return null;
         if (CACHE.containsKey(caminhoRecurso)) return CACHE.get(caminhoRecurso);
@@ -79,10 +89,16 @@ public class Avatar extends JComponent {
         try (InputStream is = Avatar.class.getResourceAsStream(caminhoRecurso)) {
             if (is == null) return null;
             BufferedImage img = ImageIO.read(is);
-            if (img != null) {
-                CACHE.put(caminhoRecurso, img);
-            }
-            return img;
+            if (img == null) return null;
+            // As fotos já vêm com moldura circular (~80% da imagem): recorta o miolo e reduz uma vez só.
+            int lado = (int) (Math.min(img.getWidth(), img.getHeight()) * 0.80);
+            int x0 = (img.getWidth() - lado) / 2, y0 = (img.getHeight() - lado) / 2;
+            BufferedImage atual = img.getSubimage(x0, y0, lado, lado);
+            int alvo = 256;
+            while (atual.getWidth() / 2 >= alvo) atual = reduzir(atual, atual.getWidth() / 2);
+            BufferedImage pronto = reduzir(atual, alvo);
+            CACHE.put(caminhoRecurso, pronto);
+            return pronto;
         } catch (IOException e) {
             return null;
         }
@@ -116,9 +132,7 @@ public class Avatar extends JComponent {
 
         if (imagem != null && !glifo()) {
             c.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-            // Recorte interno para encaixar o retrato dentro da borda dourada do componente
-            int margem = Math.max(2, w / 16);
-            c.drawImage(imagem, -margem, -margem, w + (margem * 2), h + (margem * 2), null);
+            c.drawImage(imagem, 0, 0, w, h, null);
         } else if (glifo()) {
             c.setColor(Color.WHITE);
             char ch = texto.charAt(0);

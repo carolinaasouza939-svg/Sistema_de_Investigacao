@@ -322,18 +322,30 @@ public class JogoPanel extends PainelBase {
         JPanel c = new JPanel();
         c.setOpaque(false);
         c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
+        JPanel cab = new JPanel(new BorderLayout(14, 0));
+        cab.setOpaque(false);
+        cab.setAlignmentX(LEFT_ALIGNMENT);
+        cab.setMaximumSize(new Dimension(Integer.MAX_VALUE, 96));
+        cab.add(Avatar.paraSuspeito(s.getNome(), corDe(s.getNome()), 88), BorderLayout.WEST);
+        JPanel ident = new JPanel();
+        ident.setOpaque(false);
+        ident.setLayout(new BoxLayout(ident, BoxLayout.Y_AXIS));
+        ident.add(Box.createVerticalGlue());
         JLabel nome = Visual.rotulo(s.getNome(), Tema.OURO_CLARO, Tema.serif(Font.BOLD, 23f));
         nome.setAlignmentX(LEFT_ALIGNMENT);
-        c.add(nome);
+        ident.add(nome);
         JLabel prof = Visual.rotulo(s.getProfissao(), Tema.TEXTO_SUAVE, Tema.FONTE_NEGRITO);
         prof.setAlignmentX(LEFT_ALIGNMENT);
-        c.add(prof);
-        c.add(Box.createVerticalStrut(6));
+        ident.add(prof);
+        ident.add(Box.createVerticalGlue());
+        cab.add(ident, BorderLayout.CENTER);
+        c.add(cab);
+        c.add(Box.createVerticalStrut(8));
         c.add(texto(s.getRelacoes()));
 
         c.add(secao("INTERROGAR  (−1 ação por pergunta nova)"));
         for (Pergunta p : s.getPerguntas()) {
-            BotaoJogo b = new BotaoJogo((p.isFeita() ? "✔  " : "?  ") + p.getTexto(), false);
+            BotaoJogo b = new BotaoJogo((p.isFeita() ? "•  " : "?  ") + p.getTexto(), false);
             b.setHorizontalAlignment(SwingConstants.LEFT);
             b.setAlignmentX(LEFT_ALIGNMENT);
             b.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
@@ -379,7 +391,7 @@ public class JogoPanel extends PainelBase {
         lista.definir(evs,
                 e -> new ItemLista(new Avatar(e.getTipo().substring(0, 1), DetalhesCasoPanel.corTipo(e), 38),
                         e.getDescricao(),
-                        "( " + e.getTipo() + " )" + (e.isNova() ? "   ● NOVO" : "") + (e.isAnalisada() ? "   ✔" : "")),
+                        "( " + e.getTipo() + " )" + (e.isNova() ? "   ● NOVO" : "") + (e.isAnalisada() ? "   · analisada" : "")),
                 e -> {
                     evidenciaSel = evs.indexOf(e);
                     preencherEvidencia(direita, e);
@@ -400,6 +412,15 @@ public class JogoPanel extends PainelBase {
         JPanel c = new JPanel();
         c.setOpaque(false);
         c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
+        ImagemProva foto = new ImagemProva(e, 400, 210);
+        foto.setAlignmentX(LEFT_ALIGNMENT);
+        foto.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        foto.setToolTipText("Clique para ampliar");
+        foto.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent ev) { ProvaDialog.abrir(janela(), e, false); }
+        });
+        c.add(foto);
+        c.add(Box.createVerticalStrut(12));
         JLabel t = Visual.rotulo(e.getDescricao(), Tema.OURO_CLARO, Tema.serif(Font.BOLD, 23f));
         t.setAlignmentX(LEFT_ALIGNMENT);
         c.add(t);
@@ -490,10 +511,20 @@ public class JogoPanel extends PainelBase {
             nav.salvar();
             narrar(r.getFalante(), c.isExplorado() && r.getReveladas().isEmpty() && r.getTexto().startsWith("Você já")
                     ? r.getTexto() : r.getTexto());
-            if (!r.getReveladas().isEmpty()) aba = 1;
+            if (!r.getReveladas().isEmpty()) {
+                aba = 1;
+                mostrarProvas(r.getReveladas());
+            }
         } catch (ValidacaoException e) {
             narrar("Aviso", e.getMessage());
         }
+    }
+
+    /** Abre a foto de cada prova recém-descoberta. */
+    private void mostrarProvas(List<Evidencia> novas) {
+        SwingUtilities.invokeLater(() -> {
+            for (Evidencia ev : novas) ProvaDialog.abrir(janela(), ev, true);
+        });
     }
 
     private void interrogar(Suspeito s, Pergunta p) {
@@ -527,6 +558,7 @@ public class JogoPanel extends PainelBase {
             }
         }
         narrar(r.getFalante(), sb.toString());
+        if (!r.getReveladas().isEmpty()) mostrarProvas(r.getReveladas());
     }
 
     private void pedirDica() {

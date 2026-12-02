@@ -187,7 +187,7 @@ public class QuadroPanel extends JComponent {
             g.setColor(Tema.alfa(Tema.OURO, 150));
             g.setStroke(new BasicStroke(1.2f));
             g.draw(foto);
-            Avatar av = new Avatar(Avatar.iniciais(s.getNome()), cor, 54);
+            Avatar av = Avatar.paraSuspeito(s.getNome(), cor, 54);
             av.setSize(54, 54);
             Graphics2D ga = (Graphics2D) g.create((int) x - 88, (int) y + 9, 54, 54);
             av.paint(ga);

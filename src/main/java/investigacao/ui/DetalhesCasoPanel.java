@@ -187,7 +187,7 @@ public class DetalhesCasoPanel extends PainelBase {
         CardPanel info = painelInfo("Informações do Suspeito", grade, null);
 
         lista.definir(caso.getSuspeitos(),
-                s -> new ItemLista(new Avatar(Avatar.iniciais(s.getNome()), corDe(s.getNome()), 38),
+                s -> new ItemLista(Avatar.paraSuspeito(s.getNome(), corDe(s.getNome()), 38),
                         s.getNome(), s.getProfissao()),
                 s -> {
                     set(v[0], s.getNome());
@@ -267,7 +267,7 @@ public class DetalhesCasoPanel extends PainelBase {
         CardPanel info = painelInfo("Detalhes do Depoimento", grade, rodape);
 
         lista.definir(caso.getDepoimentos(),
-                d -> new ItemLista(new Avatar(Avatar.iniciais(d.getEntrevistado().getNome()),
+                d -> new ItemLista(Avatar.paraSuspeito(d.getEntrevistado().getNome(),
                         d.isContradicoes() ? Tema.PERIGO : corDe(d.getEntrevistado().getNome()), 38),
                         d.getEntrevistado().getNome(),
                         d.isContradicoes() ? "Depoimento divergente" : "Depoimento"),
@@ -304,7 +304,7 @@ public class DetalhesCasoPanel extends PainelBase {
         if (encerrado) {
             String culpado = caso.getCulpado() == null ? "-" : caso.getCulpado().getNome();
             sul.add(Visual.rotulo(Visual.html("Caso encerrado. Responsável: " + culpado
-                    + "\nJustificativa: " + caso.getJustificativa(), 700), Tema.VERDE, Tema.FONTE_NEGRITO),
+                            + "\nJustificativa: " + caso.getJustificativa(), 700), Tema.VERDE, Tema.FONTE_NEGRITO),
                     BorderLayout.CENTER);
         } else {
             JPanel botoesPainel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
