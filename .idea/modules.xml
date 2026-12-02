@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ProjectModuleManager">
-    <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Sistema_de_Investigacao-main_java.iml" filepath="$PROJECT_DIR$/.idea/Sistema_de_Investigacao-main_java.iml" />
-      <module fileurl="file://$PROJECT_DIR$/Sistema_de_Investigacao-main/sistema-investigacao-criminal.iml" filepath="$PROJECT_DIR$/Sistema_de_Investigacao-main/sistema-investigacao-criminal.iml" />
-    </modules>
-  </component>
-</project>
