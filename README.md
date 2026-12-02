@@ -1,87 +1,185 @@
-# 🔍 Sistema de Investigação Criminal
+# Sistema de Investigação Criminal
 
-Aplicação desktop interativa desenvolvida em **Java (Swing)** e **Maven** que simula uma mesa de investigação policial. O jogador assume o papel de um detetive encarregado de explorar cenários, coletar e analisar evidências, interrogar suspeitos, identificar contradições e formular a acusação final antes que suas ações ou sua credibilidade se esgotem.
+Jogo de investigação em **Java puro (Swing/Java2D)**, feito com Programação Orientada a Objetos.
+Você é o detetive: examine cenários, interrogue suspeitos, reúna as provas e acuse o culpado.
 
----
+> Sem frameworks e sem outras linguagens. A interface é toda desenhada em código;
+> as únicas imagens externas são os retratos dos personagens em `src/main/resources/avatares/`.
 
-## 🎯 Funcionalidades Principais
+## Destaques
+- **3 casos prontos** (Fácil, Médio e Difícil): *O Desaparecimento*, *O Mistério do Museu* e *O Roubo no Banco*.
+- **Brasão da Polícia Investigativa** desenhado em Java2D, com brilho animado.
+- **Foto de perícia para cada prova** (24 desenhos próprios), exibida no Caderno e numa janela de *Prova encontrada*.
+- **Quadro de evidências**: mural com fios ligando locais, provas e suspeitos.
+- **Retratos dos personagens** nas listas, no quadro e no detalhe do suspeito.
+- Cenas noturnas com chuva, patentes, estrelas, ranking e salvamento automático.
 
-- **Mesa de Investigação Interativa:** Interface gráfica temática com HUD de acompanhamento em tempo real (ações utilizadas vs. par do caso, nível de credibilidade, provas decisivas reunidas e total de evidências).
-- **Exploração de Cenários:** Vasculhe diferentes ambientes de cada caso; alguns locais exigem pistas prévias para serem desbloqueados.
-- **Caderno de Evidências & Laboratório:** Visualize detalhes visuais das provas coletadas (físicas, digitais e testemunhais) e solicite análises periciais para obter laudos técnicos.
-- **Interrogatório & Confronto de Provas:** Faça perguntas aos suspeitos e apresente evidências coletadas para observar reações e registrar contradições no **Diário**.
-- **Quadro de Dedução (`QuadroPanel`):** Mural visual que conecta locais, fotografias de evidências e retratos dos suspeitos por meio de fios coloridos:
-  - 🟡 **Fio Dourado:** Local onde a evidência foi encontrada.
-  - 🔵 **Fio Azul:** Reação de um suspeito ao ser confrontado com a prova.
-  - 🔴 **Fio Vermelho:** Contradição identificada durante o confronto.
-- **Sistema de Acusação e Veredito:** Ao reunir as provas decisivas, o jogador aponta o culpado, o motivo e a prova principal, recebendo um relatório detalhado de desempenho.
-- **Persistência de Progresso:** Salvamento e carregamento automático do estado das partidas, além de suporte a modo livre e reinício de casos.
+## Como obter o projeto
+Você precisa ter o projeto no seu computador. Escolha uma das opções:
 
----
+**Opção 1: baixar o ZIP**
+1. Abra o repositório no GitHub: https://github.com/carolinaasouza939-svg/Sistema_de_Investigacao
+2. Clique no botão verde **Code** e depois em **Download ZIP**.
+3. Extraia o arquivo (clique com o botão direito em **Extrair tudo**). Isso cria uma pasta, por exemplo `Sistema_de_Investigacao-main`.
+4. Importante: entre na pasta extraída até ver o arquivo `pom.xml` e a pasta `src`. É nela que os comandos abaixo devem ser executados.
 
-## 🗂️ Casos Disponíveis
-
-1. **O Desaparecimento** *(Nível: Fácil)* — Investigação no Parque Central envolvendo o sumiço da urna da feira e suspeitos ligados à organização e manutenção do local.
-2. **O Mistério do Museu** *(Nível: Médio)* — Ocorrência noturna em uma exposição de arte envolvendo falhas de segurança, vestígios químicos e documentos suspeitos.
-3. **O Roubo no Banco** *(Nível: Difícil)* — Subtração em sala de cofre sem sinais de arrombamento, exigindo cruzamento de logs digitais, rondas noturnas e movimentações financeiras.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- **Linguagem:** Java (JDK 17+)
-- **Interface Gráfica:** Java Swing / AWT (`Graphics2D` customizado)
-- **Gerenciamento de Dependências e Build:** Apache Maven
-- **Arquitetura:** Separação em camadas (`model`, `service`, `ui`, `exception`, `util`)
-
----
-
-## 📁 Estrutura do Projeto
-
-```text
-Sistema_de_Investigacao/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── investigacao/
-│       │       ├── Main.java              # Ponto de entrada da aplicação
-│       │       ├── exception/             # Exceções de validação e persistência
-│       │       ├── model/                 # Entidades (CasoCriminal, Suspeito, Evidencia, Cenario, etc.)
-│       │       ├── service/               # Regras de negócio, persistência e dados demonstrativos
-│       │       ├── ui/                    # Componentes visuais, painéis, diálogos e quadro de dedução
-│       │       └── util/                  # Utilitários gerais
-│       └── resources/
-│           ├── avatares/                  # Retratos dos suspeitos (.png)
-│           └── evidencias/                # Imagens das evidências coletadas (.png)
-├── data/                                  # Arquivos locais de salvamento de progresso
-└── pom.xml                                # Configuração do projeto Maven
+**Opção 2: clonar com o Git**
+```bash
+git clone https://github.com/carolinaasouza939-svg/Sistema_de_Investigacao.git
+cd Sistema_de_Investigacao
 ```
 
----
+**Antes de rodar, confira se o Java está instalado:**
+```bash
+java -version
+javac -version
+```
+Os dois precisam mostrar a versão **17 ou superior**. Se não mostrarem, instale um JDK 17+ (por exemplo, o Temurin, em https://adoptium.net).
 
-## 🚀 Como Executar o Projeto
+## Como executar
+Requisitos: **JDK 17 ou superior** e Maven (o IntelliJ já traz o Maven embutido).
+Se você não tem o Maven, use a opção **Sem Maven**, mais abaixo.
 
-### Pré-requisitos
-- **Java JDK 17** ou superior instalado.
-- **Apache Maven** instalado (ou IDE com suporte integrado, como IntelliJ IDEA, Eclipse ou VS Code).
+**Resumo dos passos:** baixe ou clone o projeto, abra o terminal dentro da pasta dele
+(a que tem o `pom.xml`), compile, copie as imagens e execute a classe `investigacao.Main`.
 
-### Executando via Terminal (Maven)
+**Pelo IntelliJ**
+1. `File > Open` e escolha a pasta do projeto (ele é reconhecido como projeto Maven).
+2. Execute a classe `investigacao.Main`.
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/carolinaasouza939-svg/Sistema_de_Investigacao.git
-   cd Sistema_de_Investigacao
-   ```
+**Pelo terminal**
+```bash
+mvn compile
+java -cp target/classes investigacao.Main
+```
 
-2. Compile e execute a aplicação:
-   ```bash
-   mvn clean compile exec:java -Dexec.mainClass="investigacao.Main"
-   ```
+**Sem Maven (só com o JDK)**
 
-### Executando via IntelliJ IDEA
+Se o comando `mvn` não for reconhecido, dá para compilar e rodar só com o JDK.
+Abra o terminal **na pasta do projeto** (a que contém o `pom.xml`).
+No Windows, uma forma fácil é abrir a pasta no Explorador de Arquivos, clicar na barra de endereço,
+digitar `cmd` e apertar Enter. O terminal abre já dentro da pasta certa.
 
-1. Abra a pasta do projeto no IntelliJ IDEA.
-2. Certifique-se de que `src/main/java` está marcada como **Sources Root** e `src/main/resources` como **Resources Root**.
-3. Abra o arquivo `src/main/java/investigacao/Main.java` e clique em **Run 'Main.main()'**.
+No **CMD** (Prompt de Comando do Windows):
+```bat
+mkdir out
+dir /s /b src\main\java\*.java > fontes.txt
+javac -encoding UTF-8 -d out @fontes.txt
+xcopy src\main\resources out /E /I /Y
+java -cp out investigacao.Main
+```
 
----
+No **PowerShell**:
+```powershell
+mkdir out -Force
+javac -encoding UTF-8 -d out (Get-ChildItem -Recurse -Filter *.java src/main/java).FullName
+Copy-Item -Recurse -Force src/main/resources/* out
+java -cp out investigacao.Main
+```
+
+No Linux ou macOS:
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out $(find src/main/java -name "*.java")
+cp -r src/main/resources/* out/
+java -cp out investigacao.Main
+```
+
+> O `xcopy`/`Copy-Item`/`cp` copia as fotos dos personagens para `out`. Sem esse passo o jogo abre,
+> mas mostra silhuetas no lugar dos retratos.
+
+**Problemas comuns**
+| Mensagem | Causa e solução |
+|---|---|
+| `mvn não é reconhecido` | O Maven não está instalado. Use a opção "Sem Maven" acima ou rode pelo IntelliJ. |
+| `javac não é reconhecido` | O JDK não está no PATH. Instale o JDK 17+ e confira com `javac -version`. |
+| `error: invalid flag: (Get-ChildItem` | Você está no CMD usando o comando do PowerShell. Use os comandos da seção **CMD**. |
+| `A subdirectory or file out already exists` | A pasta `out` já existe. Pode ignorar e seguir com os próximos comandos. |
+| Retratos aparecem como silhuetas | Faltou copiar `src/main/resources` para `out`. |
+
+**Testes (JUnit 5)**
+```bash
+mvn test
+```
+
+## Como jogar
+1. Os casos abrem em sequência: só se desbloqueia o próximo ao resolver o anterior.
+2. **Cenários**: clique para vasculhar (−1 ação). Alguns começam trancados e só abrem com a pista certa.
+3. **Suspeitos**: faça perguntas (−1 ação por pergunta nova) e **apresente evidências** (−1 ação) para provocar contradições.
+4. **Caderno**: veja cada prova com sua foto e peça o laudo (não gasta ação). Clique na foto para ampliar.
+5. **Diário**: depoimentos e contradições registradas.
+6. **Quadro**: fio dourado = onde a prova foi achada, azul = reação do suspeito, vermelho = contradição.
+7. **Provas decisivas**: quando todas forem reunidas, o botão **ACUSAR** é liberado. As demais evidências são pistas falsas.
+8. **Acusação**: escolha culpado, motivo, método e as provas que sustentam. O veredito diz apenas *quantos* pontos estão certos.
+9. **Credibilidade**: você tem 3 corações. Cada acusação errada custa um; sem credibilidade o caso é arquivado.
+10. **Dica** custa 1 ação. Reler respostas e analisar evidências não gasta ação.
+
+### Pontuação e patentes
+Cada caso vale até **3 estrelas**: resolver (1) + terminar dentro do número de ações "par" (1) + nenhuma acusação errada (1).
+
+| Patente | Estrelas necessárias |
+|---|---|
+| Novato | 0 |
+| Investigador | 1 |
+| Detetive | 4 |
+| Inspetor | 7 |
+| Mestre Detetive | 9 |
+
+## Estrutura do projeto
+```
+src/
+├── main/
+│   ├── java/investigacao/
+│   │   ├── Main.java
+│   │   ├── model/       Pessoa, Investigador, Suspeito, Evidencia (Física, Digital, Testemunhal),
+│   │   │                Depoimento, CasoCriminal, Cenario, Pergunta, Reacao, Solucao, Partida,
+│   │   │                Veredito, Resultado, Relatorio, Patente e enums
+│   │   ├── service/     InvestigacaoService (casos, progresso, desbloqueio)
+│   │   │                JogoService (regras do jogo)
+│   │   │                CatalogoCasos (os 3 casos prontos)
+│   │   │                ArquivoService (salvar e carregar)
+│   │   ├── exception/   ValidacaoException, PersistenciaException
+│   │   ├── util/        Validador
+│   │   └── ui/          telas e componentes Swing (veja abaixo)
+│   └── resources/avatares/   retratos dos personagens
+└── test/java/investigacao/   testes JUnit 5 (regras de negócio e do jogo)
+```
+
+### Interface (`ui/`)
+| Arquivo | Função |
+|---|---|
+| `MainFrame`, `MenuLateral` | Janela principal e navegação |
+| `InicioPanel`, `CasosPanel`, `RankingPanel`, `RelatorioPanel` | Telas do menu |
+| `JogoPanel` | Mesa de investigação (cenários, suspeitos, caderno, diário, quadro) |
+| `QuadroPanel` | Quadro de evidências com fios |
+| `ImagemProva`, `ProvaDialog` | Foto de perícia de cada prova e janela "Prova encontrada" |
+| `Distintivo` | Brasão da polícia |
+| `Capa` | Cenas noturnas dos casos |
+| `Avatar` | Retratos dos personagens (com silhueta como alternativa) |
+| `Tema`, `CardPanel`, `BotaoJogo`, `AbaBotao`, `Barra`, `Visual` | Tema e componentes visuais |
+| `BriefingDialog`, `AcusacaoDialog`, `VereditoDialog` | Diálogos do jogo |
+| `Formularios`, `EvidenciasPanel`, `DetalhesCasoPanel` | Modo livre (cadastro manual) |
+
+## Conceitos de POO aplicados
+- **Herança e polimorfismo**: `Pessoa` → `Suspeito` e `Investigador`; `Evidencia` → `EvidenciaFisica`, `EvidenciaDigital` e `EvidenciaTestemunhal`, cada uma com seu `analisar()`.
+- **Encapsulamento**: atributos privados com getters e validação em `Validador`.
+- **Camadas**: `model` (dados), `service` (regras) e `ui` (apresentação) separadas.
+- **Exceções próprias** para validação e persistência.
+- **Serialização** para salvar o progresso.
+
+## Salvamento
+O progresso fica em `data/jogo.dat`, gravado ao sair e após ações importantes.
+Para recomeçar do zero, apague esse arquivo ou use **Reiniciar progresso** na tela de Ranking.
+O **Modo livre** (menu lateral) mantém o cadastro manual de casos, suspeitos, evidências e depoimentos.
+
+## Personalização
+- **Novo caso**: crie um método em `CatalogoCasos` e inclua o código dele em `CODIGOS`.
+- **Nova prova**: o desenho vem de `ImagemProva`. Se a descrição não for reconhecida, usa um desenho padrão pelo tipo.
+- **Novo personagem**: coloque o retrato quadrado em `src/main/resources/avatares/` e registre o nome em `Avatar.caminhoPorNome`.
+- **Cores e fontes**: tudo está em `Tema.java`.
+
+## Ideias para evoluir
+1. Gerar relatório em PDF.
+2. Exportar e importar casos em CSV ou JSON.
+3. Efeitos sonoros e música de ambiente.
+4. Mais casos e retratos para as testemunhas.
