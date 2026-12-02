@@ -44,7 +44,6 @@ public class JogoService {
         if (cenario.getRequisito() != null && !caso.possui(cenario.getRequisito())) {
             throw new ValidacaoException(cenario.getMotivoBloqueio());
         }
-        gastarAcao(caso);
         cenario.marcarExplorado();
         List<Evidencia> novas = new ArrayList<>();
         for (String codigo : cenario.getEvidencias()) {
