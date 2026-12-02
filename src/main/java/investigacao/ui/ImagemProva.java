@@ -265,9 +265,10 @@ public class ImagemProva extends JComponent {
         g.draw(new Ellipse2D.Double(x - r, y - r * .8, r * 2, r * 1.6));
     }
 
-    private static void alicate(Graphics2D g) {
+   private static void alicate(Graphics2D g) {
         AffineTransform a = g.getTransform();
         g.rotate(-0.30);
+
         // cabos (emborrachados) e corpo articulado
         g.setStroke(new BasicStroke(17, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(new Color(0xB8, 0x2A, 0x24));
@@ -277,26 +278,57 @@ public class ImagemProva extends JComponent {
         g.setStroke(new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.setColor(new Color(0xE0, 0x60, 0x58, 160));
         g.draw(new Line2D.Double(-116, -27, -46, -18));
+
         // mandíbula superior
         Path2D sup = new Path2D.Double();
         sup.moveTo(-44, -20); sup.curveTo(-10, -34, 30, -30, 70, -10); sup.lineTo(70, -2); sup.lineTo(8, -3);
         sup.curveTo(-10, -2, -26, 0, -44, 0); sup.closePath();
         g.setPaint(aco(-44, -34, 70, 0));
         g.fill(sup);
+
         // mandíbula inferior
         Path2D inf = new Path2D.Double();
         inf.moveTo(-44, 20); inf.curveTo(-10, 34, 30, 30, 70, 10); inf.lineTo(70, 2); inf.lineTo(8, 3);
         inf.curveTo(-10, 2, -26, 0, -44, 0); inf.closePath();
         g.setPaint(aco(-44, 34, 70, 0));
         g.fill(inf);
+
+        // ferrugem granulada 
+        java.util.Random rng = new java.util.Random(606L);
+        Color[] tonsFerrugem = {
+            new Color(0x8C, 0x36, 0x12, 185),
+            new Color(0xA8, 0x49, 0x1A, 170),
+            new Color(0x5E, 0x21, 0x09, 195),
+            new Color(0xC2, 0x5B, 0x22, 150)
+        };
+        for (int i = 0; i < 420; i++) {
+            double px = -126 + rng.nextDouble() * 196;
+            double py = -28 + rng.nextDouble() * 56;
+            boolean noMetal = px > -46 && px < 70 && Math.abs(py) < 28;
+            boolean noCaboSup = px >= -126 && px <= -40 && py >= -28 && py <= -4;
+            boolean noCaboInf = px >= -126 && px <= -40 && py >= 6 && py <= 30;
+            if (noMetal || noCaboSup || noCaboInf) {
+                g.setColor(tonsFerrugem[rng.nextInt(tonsFerrugem.length)]);
+                double r = 0.9 + rng.nextDouble() * 2.2;
+                g.fill(new Ellipse2D.Double(px, py, r, r));
+            }
+        }
+        // concentração mais forte na articulação e bordas das garras
+        g.setColor(new Color(0x7A, 0x2E, 0x0E, 140));
+        g.fill(new Ellipse2D.Double(-36, -15, 28, 22));
+        g.fill(new Ellipse2D.Double(16, -24, 38, 14));
+        g.fill(new Ellipse2D.Double(14, 10, 38, 14));
+
         g.setColor(new Color(0x2E, 0x38, 0x40));
         g.setStroke(new BasicStroke(1.6f));
         g.draw(sup); g.draw(inf);
+
         // dentes
         for (int k = 0; k < 6; k++) {
             g.draw(new Line2D.Double(22 + k * 8, -3, 25 + k * 8, -9));
             g.draw(new Line2D.Double(22 + k * 8, 3, 25 + k * 8, 9));
         }
+
         // pino de articulação e parafuso de ajuste
         g.setPaint(aco(-30, -10, -10, 10));
         g.fill(new Ellipse2D.Double(-30, -9, 18, 18));
@@ -305,9 +337,37 @@ public class ImagemProva extends JComponent {
         g.fill(new Ellipse2D.Double(-24, -3, 6, 6));
         g.setPaint(aco(-136, -6, -122, 6));
         g.fill(new RoundRectangle2D.Double(-138, -8, 16, 16, 6, 6));
+
+        // teia de aranha fina sobre o alicate
+        g.setStroke(new BasicStroke(0.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        double ox = -96, oy = -2;
+        double[][] pontas = {
+            {-115, -24}, {-75, -26}, {-35, -26}, {10, -24}, {52, -14},
+            {52, 14}, {10, 24}, {-35, 26}, {-75, 26}, {-115, 22}
+        };
+        g.setColor(new Color(235, 242, 248, 115));
+        for (double[] p : pontas) {
+            g.draw(new Line2D.Double(ox, oy, p[0], p[1]));
+        }
+        double[] raios = {0.35, 0.58, 0.82};
+        for (double r : raios) {
+            g.setColor(new Color(235, 242, 248, (int) (130 * (1.15 - r * 0.4))));
+            for (int i = 0; i < pontas.length; i++) {
+                double[] p1 = pontas[i];
+                double[] p2 = pontas[(i + 1) % pontas.length];
+                double x1 = ox + (p1[0] - ox) * r;
+                double y1 = oy + (p1[1] - oy) * r;
+                double x2 = ox + (p2[0] - ox) * r;
+                double y2 = oy + (p2[1] - oy) * r;
+                double mx = (x1 + x2) / 2.0;
+                double my = (y1 + y2) / 2.0 + 3.0;
+                g.draw(new QuadCurve2D.Double(x1, y1, mx, my, x2, y2));
+            }
+        }
+
         g.setTransform(a);
     }
-
+    
     private static void chaveObj(Graphics2D g) {
         AffineTransform a = g.getTransform();
         g.rotate(-0.2);
