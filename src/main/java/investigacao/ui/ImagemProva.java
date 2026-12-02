@@ -130,12 +130,26 @@ public class ImagemProva extends JComponent {
     }
 
     private static void cadeado(Graphics2D g) {
-        // haste cortada
-        g.setStroke(new BasicStroke(13, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND));
+        Stroke fino = new BasicStroke(13, BasicStroke.CAP_BUTT, BasicStroke.JOIN_ROUND);
+        // haste do lado esquerdo: sobe, faz a curva e termina no ar (corte)
+        g.setStroke(fino);
         g.setPaint(aco(-40, -80, 40, 0));
-        g.draw(new Arc2D.Double(-40, -92, 80, 90, 20, 140, Arc2D.OPEN));
-        g.setColor(new Color(0xE8, 0xEE, 0xF2));
-        g.fill(new Ellipse2D.Double(-30, -26, 10, 6));
+        Path2D haste = new Path2D.Double();
+        haste.moveTo(-30, -14);
+        haste.lineTo(-30, -50);
+        haste.append(new Arc2D.Double(-30, -92, 60, 84, 180, -128, Arc2D.OPEN), true);
+        g.draw(haste);
+        // toco do lado direito, rente ao corpo
+        g.draw(new Line2D.Double(30, -14, 30, -36));
+        // faces do corte (metal vivo, brilhante)
+        g.setColor(new Color(0xFF, 0xFA, 0xE0));
+        g.fill(new Ellipse2D.Double(23.5, -41, 13, 8));
+        g.fill(new Ellipse2D.Double(10, -80, 13, 8));
+        g.setColor(new Color(0xFF, 0xE0, 0x80));
+        g.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        for (int k = -1; k <= 1; k++) { // faíscas do corte
+            g.draw(new Line2D.Double(48 + k * 4, -58, 58 + k * 9, -66 + Math.abs(k) * 4));
+        }
         // corpo
         RoundRectangle2D c = new RoundRectangle2D.Double(-55, -15, 110, 80, 16, 16);
         g.setPaint(new GradientPaint(0, -15, new Color(0xC9, 0x9A, 0x2E), 0, 65, new Color(0x6E, 0x4E, 0x12)));
@@ -148,11 +162,16 @@ public class ImagemProva extends JComponent {
         g.fill(new Rectangle2D.Double(-4, 22, 8, 22));
         g.setColor(new Color(255, 255, 255, 70));
         g.fill(new RoundRectangle2D.Double(-48, -9, 96, 12, 8, 8));
-        // marca de corte
-        g.setColor(new Color(0xFF, 0xF0, 0xC0));
-        g.setStroke(new BasicStroke(2));
-        g.draw(new Line2D.Double(32, -22, 46, -14));
-        g.draw(new Line2D.Double(34, -14, 48, -22));
+        // pedaço cortado caído na mesa
+        AffineTransform a = g.getTransform();
+        g.translate(98, 52);
+        g.rotate(0.5);
+        g.setStroke(fino);
+        g.setPaint(aco(0, -10, 0, 10));
+        g.draw(new Arc2D.Double(-28, -28, 56, 56, 200, 110, Arc2D.OPEN));
+        g.setColor(new Color(0xFF, 0xFA, 0xE0));
+        g.fill(new Ellipse2D.Double(-34, -3, 13, 8));
+        g.setTransform(a);
     }
 
     private static void pegada(Graphics2D g, boolean quadro) {
@@ -248,20 +267,44 @@ public class ImagemProva extends JComponent {
 
     private static void alicate(Graphics2D g) {
         AffineTransform a = g.getTransform();
-        g.rotate(-0.35);
-        g.setColor(new Color(0xB8, 0x2A, 0x24)); // cabos
-        g.setStroke(new BasicStroke(15, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.draw(new Line2D.Double(-110, 28, -30, 8));
-        g.setColor(new Color(0x2A, 0x2A, 0x2E));
-        g.draw(new Line2D.Double(-110, -18, -30, -4));
-        g.setPaint(aco(-30, -30, 60, 30)); // mandíbulas
-        Path2D m = new Path2D.Double();
-        m.moveTo(-34, -22); m.curveTo(0, -34, 40, -26, 64, -6); m.lineTo(64, 6); m.curveTo(40, 22, 0, 26, -34, 18); m.closePath();
-        g.fill(m);
-        g.setColor(new Color(0x3A, 0x44, 0x4C));
-        g.setStroke(new BasicStroke(2));
-        g.draw(m);
-        g.fill(new Ellipse2D.Double(-24, -6, 12, 12));
+        g.rotate(-0.30);
+        // cabos (emborrachados) e corpo articulado
+        g.setStroke(new BasicStroke(17, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(0xB8, 0x2A, 0x24));
+        g.draw(new Line2D.Double(-122, -22, -40, -12));
+        g.setColor(new Color(0xA0, 0x22, 0x1E));
+        g.draw(new Line2D.Double(-122, 24, -40, 14));
+        g.setStroke(new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setColor(new Color(0xE0, 0x60, 0x58, 160));
+        g.draw(new Line2D.Double(-116, -27, -46, -18));
+        // mandíbula superior
+        Path2D sup = new Path2D.Double();
+        sup.moveTo(-44, -20); sup.curveTo(-10, -34, 30, -30, 70, -10); sup.lineTo(70, -2); sup.lineTo(8, -3);
+        sup.curveTo(-10, -2, -26, 0, -44, 0); sup.closePath();
+        g.setPaint(aco(-44, -34, 70, 0));
+        g.fill(sup);
+        // mandíbula inferior
+        Path2D inf = new Path2D.Double();
+        inf.moveTo(-44, 20); inf.curveTo(-10, 34, 30, 30, 70, 10); inf.lineTo(70, 2); inf.lineTo(8, 3);
+        inf.curveTo(-10, 2, -26, 0, -44, 0); inf.closePath();
+        g.setPaint(aco(-44, 34, 70, 0));
+        g.fill(inf);
+        g.setColor(new Color(0x2E, 0x38, 0x40));
+        g.setStroke(new BasicStroke(1.6f));
+        g.draw(sup); g.draw(inf);
+        // dentes
+        for (int k = 0; k < 6; k++) {
+            g.draw(new Line2D.Double(22 + k * 8, -3, 25 + k * 8, -9));
+            g.draw(new Line2D.Double(22 + k * 8, 3, 25 + k * 8, 9));
+        }
+        // pino de articulação e parafuso de ajuste
+        g.setPaint(aco(-30, -10, -10, 10));
+        g.fill(new Ellipse2D.Double(-30, -9, 18, 18));
+        g.setColor(new Color(0x2E, 0x38, 0x40));
+        g.draw(new Ellipse2D.Double(-30, -9, 18, 18));
+        g.fill(new Ellipse2D.Double(-24, -3, 6, 6));
+        g.setPaint(aco(-136, -6, -122, 6));
+        g.fill(new RoundRectangle2D.Double(-138, -8, 16, 16, 6, 6));
         g.setTransform(a);
     }
 
